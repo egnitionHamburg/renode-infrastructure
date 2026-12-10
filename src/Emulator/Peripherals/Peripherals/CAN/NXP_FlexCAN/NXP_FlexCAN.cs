@@ -721,7 +721,8 @@ namespace Antmicro.Renode.Peripherals.CAN
                 .WithReservedBits(7, 1)
                 .WithEnumField(8, 2, out legacyFilterFormat, name: "ID Acceptance Mode (MCR.IDAM)")
                 .WithReservedBits(10, 1)
-                .WithTaggedFlag("CAN FD Operation Enable (MCR.FDEN)", 11)
+                .WithFlag(11, out canFdEnable, name: "CAN FD Operation Enable (MCR.FDEN)",
+                    changeCallback: GetFreezeModeOnlyWritableChangeCallback(canFdEnable, "MCR.FDEN"))
                 .WithFlag(12, out abortEnable, name: "Abort Enable (MCR.AEN)",
                     changeCallback: GetFreezeModeOnlyWritableChangeCallback(abortEnable, "MCR.AEN"))
                 .WithTaggedFlag("Local Priority Enable (MCR.LPRIOEN)", 13)
@@ -1208,6 +1209,7 @@ namespace Antmicro.Renode.Peripherals.CAN
         private IFlagRegisterField abortEnable;
         private IFlagRegisterField legacyFifoEnable;
         private IFlagRegisterField freezeEnable;
+        private IFlagRegisterField canFdEnable;
         private IFlagRegisterField selfWakeUpEnable;
         private IFlagRegisterField halt;
         private IValueRegisterField transmissionArbitrationStartDelay;
